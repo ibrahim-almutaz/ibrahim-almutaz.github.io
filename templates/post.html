@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% set title = p.title %}{% set description = p.description %}{% set og_type = 'article' %}
+{% block bodyclass %}post{% if p.type == 'pdf' %} post-pdf{% endif %}{% endblock %}
+{% block meta %}
+{% if p.date_iso %}<meta property="article:published_time" content="{{ p.date_iso }}">{% endif %}
+{% if p.updated_iso %}<meta property="article:modified_time" content="{{ p.updated_iso }}">{% endif %}
+<meta property="article:section" content="{{ p.cat.name }}">
+{% for t in p.tags %}<meta property="article:tag" content="{{ t }}">{% endfor %}
+{% set ld = {"@context":"https://schema.org","@type":"BlogPosting","headline":p.title,"description":p.description,"inLanguage":"ar","url":p.abs,"mainEntityOfPage":p.abs,"image":p.abs ~ "og.jpg","author":{"@type":"Person","name":site.author,"url":url ~ "/about/"},"publisher":{"@type":"Person","name":site.author},"articleSection":p.cat.name,"keywords":p.tags|join("، "),"wordCount":p.words} %}
+{% if p.date_iso %}{% set _ = ld.update({"datePublished":p.date_iso}) %}{% endif %}
+{% if p.updated_iso %}{% set _ = ld.update({"dateModified":p.updated_iso}) %}{% endif %}
+{% if p.type == 'pdf' %}{% set _ = ld.update({"associatedMedia":{"@type":"MediaObject","contentUrl":url ~ p.file,"encodingFormat":"application/pdf"}}) %}{% endif %}
+<script type="application/ld+json">{{ ld|tojson }}</script>
+{% endblock %}
+{% block main %}
+{% if p.type == 'article' %}<div class="progress" aria-hidden="true"><span id="progress"></span></div>{% endif %}
+<article class="article" data-title="{{ p.title }}" data-url="{{ p.abs }}" data-cat="{{ p.cat.name }}" data-desc="{{ p.description|crop(220) }}">
+  <header class="art-head">
+    <div class="pat" aria-hidden="true"></div>
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="مسار الصفحة"><a href="{{ base }}/">الرئيسية</a><span>›</span><a href="{{ base }}/categories/{{ p.cat.slug }}/">{{ p.cat.name }}</a></nav>
+      <h1 dir="auto">{{ p.title }}</h1>
+      <div class="art-meta">
+        <span class="au">{{ site.author }}</span>
+        {% if p.date_greg %}<span><time datetime="{{ p.date_iso }}"><bdi>{{ p.date_hijri }}</bdi></time> <span class="dim">الموافق</span> <bdi>{{ p.date_greg }}</bdi></span>{% endif %}
+        {% if p.updated_greg %}<span>حُدّث في <bdi>{{ p.updated_greg }}</bdi></span>{% endif %}
+        {% if p.type == 'article' %}<span>{{ p.minutes }} {{ p.minutes|plural('minute') }} قراءة</span>{% else %}<span><bdi>ملف PDF</bdi> • <bdi>{{ p.file_size|mb }}</bdi></span>{% endif %}
+      </div>
+      {% if p.tags %}<ul class="tags" aria-label="الوسوم">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </header>
+
+  {% if p.cover %}<div class="wrap narrow"><img class="art-cover" src="{{ base }}{{ p.cover }}" alt="" decoding="async"></div>{% endif %}
+
+  <div class="wrap narrow art-wrap">
+    <div class="tools" id="tools">
+      {% if p.type == 'article' %}<button type="button" class="tool" id="quietBtn" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>قراءة هادئة</span></button>{% endif %}
+      <a class="tool" href="https://wa.me/?text={{ (p.title ~ ' ' ~ p.abs)|urlencode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>واتساب</span></a>
+      <a class="tool" href="https://x.com/intent/post?text={{ p.title|urlencode }}&url={{ p.abs|urlencode }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>X</span></a>
+      <button type="button" class="tool" id="copyBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>نسخ الرابط</span></button>
+      <button type="button" class="tool tool-ws" id="statusBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg><span>شاركه في حالة الواتس</span></button>
+    </div>
+
+    {% if p.toc %}
+    <details class="toc" open>
+      <summary>محتويات المقال</summary>
+      <ol>{% for h in p.toc %}<li class="lv{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}</ol>
+    </details>
+    {% endif %}
+
+    {% if p.type == 'pdf' %}
+    <section class="pdf-sum" aria-labelledby="sumH">
+      <h2 id="sumH" class="pdf-h">من مقدمة الملف</h2>
+      <div class="prose">{{ p.html|safe }}</div>
+    </section>
+    <section class="pdf-box" id="pdfBox" data-file="{{ p.file_url }}" data-worker="{{ base }}/assets/vendor/pdfjs/pdf.worker.min.mjs" data-lib="{{ base }}/assets/vendor/pdfjs/pdf.min.mjs">
+      <div class="pdf-bar">
+        <div class="pdf-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span><bdi>ملف PDF</bdi> • <bdi>{{ p.file_size|mb }}</bdi></span></div>
+        <div class="pdf-acts">
+          <button type="button" class="btn" id="pdfOpen" hidden>عرض الملف</button>
+          <button type="button" class="btn btn-ghost" id="pdfFull" hidden>ملء الشاشة</button>
+          <a class="btn btn-ghost" href="{{ p.file_url }}" download>تحميل الملف</a>
+        </div>
+      </div>
+      <div class="pdf-view" id="pdfView" hidden><p class="pdf-status" id="pdfStatus" role="status">جارٍ تحميل الملف…</p></div>
+      <noscript><p class="pdf-note">لعرض الملف داخل الصفحة فعّل JavaScript، أو <a href="{{ p.file_url }}">افتح الملف مباشرة</a>.</p></noscript>
+    </section>
+    {% else %}
+    <div class="prose" id="prose">{{ p.html|safe }}</div>
+    {% endif %}
+
+    <div class="art-end">
+      <span class="sig">{{ site.author }}</span>
+      <a class="chip" href="{{ base }}/categories/{{ p.cat.slug }}/">{{ p.cat.name }}</a>
+    </div>
+  </div>
+</article>
+
+{% if p.related %}
+<section class="sec sec-soft" aria-labelledby="relH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">اقرأ أيضاً</div><h2 id="relH">منشورات ذات صلة</h2></div></div>
+    <div class="grid">{% for p in p.related %}{% include "_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<div class="quiet-bar" id="quietBar" hidden>
+  <button type="button" id="fsMinus" aria-label="تصغير الخط">أ−</button>
+  <button type="button" id="fsPlus" aria-label="تكبير الخط">أ+</button>
+  <button type="button" id="quietExit">إنهاء القراءة الهادئة</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ base }}/assets/js/status-card.js?v={{ v['js/status-card.js'] }}" defer></script>
+<script src="{{ base }}/assets/js/article.js?v={{ v['js/article.js'] }}" defer></script>
+{% if p.type == 'pdf' %}<script src="{{ base }}/assets/js/pdf-view.js?v={{ v['js/pdf-view.js'] }}" defer></script>{% endif %}
+{% endblock %}

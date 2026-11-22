@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set title = "الأرشيف" %}{% set description = "أرشيف منشورات " ~ site.title ~ " حسب الزمن" %}
+{% block bodyclass %}archive{% endblock %}
+{% macro tico(p) %}{% if p.book %}<span class="t-ic" title="مؤلَّف">📘</span>{% elif p.type == 'pdf' %}<span class="t-ic t-pdf" title="ملف PDF">PDF</span>{% else %}<span class="t-ic t-art" title="مقال">¶</span>{% endif %}{% endmacro %}
+{% block main %}
+<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap">
+  <h1>الأرشيف</h1>
+  <p>{{ count(arch.total, 'post') }}</p>
+  <div class="a-filter" role="group" aria-label="تصفية حسب النوع">
+    <button type="button" data-f="all" aria-pressed="true">الكل</button>
+    {% if arch.n_article %}<button type="button" data-f="article" aria-pressed="false">مقالات</button>{% endif %}
+    {% if arch.n_pdf %}<button type="button" data-f="pdf" aria-pressed="false">ملفات PDF</button>{% endif %}
+    {% if arch.n_book %}<button type="button" data-f="book" aria-pressed="false">مؤلفات</button>{% endif %}
+  </div>
+</div></header>
+<nav class="years" aria-label="السنوات"><div class="years-in" id="years">
+  {% for y in arch.years %}<a href="#y{{ y.y }}" class="yr{% if y.open %} on{% endif %}"><i></i><span>{{ y.y }}</span></a>{% endfor %}
+  {% if arch.undated %}<a href="#undated" class="yr"><i></i><span>غير مؤرخ</span></a>{% endif %}
+</div></nav>
+<section class="sec"><div class="wrap narrow" id="arch">
+  {% for y in arch.years %}
+  <details class="a-year" id="y{{ y.y }}"{% if y.open %} open{% endif %}>
+    <summary><b>{{ y.y }}{{ arch.suffix }}</b><span>{{ count(y.n, 'post') }}</span></summary>
+    {% for m in y.months %}
+    <details class="a-month"{% if y.open and loop.first %} open{% endif %}>
+      <summary><b>{{ m.name }}</b><span>{{ count(m['items']|length, 'post') }}</span></summary>
+      <ul>
+        {% for it in m['items'] %}<li data-t="{{ 'book' if it.p.book else it.p.type }}"><span class="a-day">{{ it.day }}</span><a href="{{ it.p.url }}" dir="auto">{{ it.p.title }}</a>{{ tico(it.p) }}<small class="a-other">{{ it.other }}</small></li>{% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </details>
+  {% endfor %}
+  {% if arch.undated %}
+  <details class="a-year" id="undated">
+    <summary><b>غير مؤرخ</b><span>{{ count(arch.undated|length, 'post') }}</span></summary>
+    <ul>{% for p in arch.undated %}<li data-t="{{ 'book' if p.book else p.type }}"><span class="a-day">—</span><a href="{{ p.url }}" dir="auto">{{ p.title }}</a>{{ tico(p) }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+</div></section>
+{% endblock %}

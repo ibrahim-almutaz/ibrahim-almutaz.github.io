@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set title = "للتواصل" %}{% set description = "التواصل مع " ~ site.author %}
+{% block main %}
+<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap"><h1>للتواصل</h1><p>{{ site.author }}</p></div></header>
+<section class="sec"><div class="wrap narrow">
+  <ul class="contact-list">
+    {% if site.contact.email %}<li><a href="mailto:{{ site.contact.email }}"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>البريد الإلكتروني</small><b dir="ltr">{{ site.contact.email }}</b></span></a></li>{% endif %}
+    {% if site.contact.whatsapp %}<li><a href="https://wa.me/{{ site.contact.whatsapp }}" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>واتساب</small><b dir="ltr">{{ site.contact.whatsapp }}</b></span></a></li>{% endif %}
+    {% if site.contact.x %}<li><a href="https://x.com/{{ site.contact.x }}" target="_blank" rel="noopener"><span class="ci">X</span><span><small>منصة X</small><b dir="ltr">@{{ site.contact.x }}</b></span></a></li>{% endif %}
+    {% if site.contact.linkedin %}<li><a href="{{ site.contact.linkedin }}" target="_blank" rel="noopener"><span class="ci">in</span><span><small>لينكدإن</small><b>الملف الشخصي</b></span></a></li>{% endif %}
+  </ul>
+</div></section>
+{% endblock %}

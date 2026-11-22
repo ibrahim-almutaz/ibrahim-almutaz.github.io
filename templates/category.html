@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set title = c.name ~ (" — صفحة " ~ page_no if page_no > 1 else "") %}{% set description = c.description or ("منشورات قسم " ~ c.name ~ " في " ~ site.title) %}
+{% block main %}
+<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="{{ base }}/">الرئيسية</a><span>›</span><a href="{{ base }}/categories/">الأقسام</a></nav>
+  <h1>{{ c.name }}</h1><p>{{ count(c.posts|length, 'post') }}</p>
+</div></header>
+<section class="sec"><div class="wrap">
+  <nav class="sorter" aria-label="ترتيب المنشورات">
+    <span>الترتيب:</span>
+    <a href="{{ cbase }}"{% if order == 'new' %} aria-current="true"{% endif %}>الأحدث</a>
+    <a href="{{ cbase }}oldest/"{% if order == 'old' %} aria-current="true"{% endif %}>الأقدم</a>
+    {% if has_stats %}<a href="{{ cbase }}popular/"{% if order == 'top' %} aria-current="true"{% endif %}>الأكثر قراءة</a>{% endif %}
+  </nav>
+  <div class="grid">{% for p in items %}{% include "_card.html" %}{% endfor %}</div>
+  {% if pages > 1 %}
+  <nav class="pager" aria-label="ترقيم الصفحات">
+    {% for i in range(1, pages + 1) %}<a href="{{ cbase }}{{ prefix[order] }}{% if i > 1 %}page/{{ i }}/{% endif %}"{% if i == page_no %} aria-current="page"{% endif %}>{{ i }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+</div></section>
+{% endblock %}

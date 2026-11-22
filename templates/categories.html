@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set title = "الأقسام" %}{% set description = "أقسام " ~ site.title %}
+{% block main %}
+<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap"><h1>الأقسام</h1><p>{{ count(published|length, 'post') }} في {{ count(nonempty|length, 'cat') }}</p></div></header>
+<section class="sec"><div class="wrap">
+  <div class="cat-grid">
+    {% for c in nonempty %}
+    <a class="cat-card" href="{{ base }}/categories/{{ c.slug }}/"><span class="cat-ic">{% set icon = c.icon %}{% include "_icon.html" %}</span><b>{{ c.name }}</b><span class="cat-n">{{ count(c.posts|length, 'post') }}</span></a>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

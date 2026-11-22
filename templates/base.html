@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% set page_title = (title ~ " — " ~ site.title) if title else (site.title ~ " — " ~ site.author) %}
+{% set page_desc = (description or site.bio)|crop(300) %}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<meta name="author" content="{{ site.author }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ page_desc }}">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ title or site.title }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title or site.title }}">
+<meta name="twitter:description" content="{{ page_desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ base }}/feed.xml">
+{% block meta %}{% endblock %}
+<meta name="theme-color" content="{{ tv.primary }}">
+<style id="site-theme">{{ theme_css|safe }}</style>
+<link rel="preload" href="{{ base }}/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ base }}/assets/css/site.css?v={{ v['css/site.css'] }}">
+<link rel="manifest" href="{{ base }}/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ base }}/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ base }}/assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{ site.appShortName or site.title }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}" data-base="{{ base }}">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="topbar">
+  <div class="wrap tb-in">
+    <a class="brand" href="{{ base }}/" aria-label="{{ site.title }} — الصفحة الرئيسية">
+      {% include "_mark.html" %}
+      <span class="brand-txt"><b>{{ site.title }}</b><small>{{ site.author }}</small></span>
+    </a>
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
+    <label for="navToggle" class="nav-btn" aria-label="القائمة"><span></span><span></span><span></span></label>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      {% for n in nav %}<a href="{{ n.href }}"{% if n.key == active %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+    </nav>
+    <a class="tb-search" href="{{ search_url }}" aria-label="البحث في المدونة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="pat" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <div class="foot-about">
+      <a class="brand" href="{{ base }}/">{% include "_mark.html" %}<span class="brand-txt"><b>{{ site.title }}</b><small>{{ site.author }}</small></span></a>
+      <p>{{ site.tagline }}</p>
+    </div>
+    <div>
+      <h2 class="foot-h">المدونة</h2>
+      <ul>
+        {% for n in nav if n.key != 'home' %}<li><a href="{{ n.href }}">{{ n.label }}</a></li>{% endfor %}
+        <li><a href="{{ base }}/search/">البحث</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">تابِع</h2>
+      <ul>
+        {% if site.contact.email %}<li><a href="mailto:{{ site.contact.email }}" dir="ltr">{{ site.contact.email }}</a></li>{% endif %}
+        <li><a href="{{ base }}/feed.xml">خلاصة RSS</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot"><div class="wrap">
+    <span>© {{ year }} {{ site.title }}</span>
+    <span class="credit">تصميم وإعداد: <b>محمد الشهري</b><span class="sep">•</span>للتواصل: <a href="https://wa.me/966564824329" target="_blank" rel="noopener" dir="ltr">0564824329</a></span>
+  </div></div>
+</footer>
+<script src="{{ base }}/assets/js/site.js?v={{ v['js/site.js'] }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

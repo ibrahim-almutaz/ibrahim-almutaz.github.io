@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set title = "البحث" %}{% set description = "البحث في " ~ site.title %}
+{% block main %}
+<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap">
+  <h1>البحث في المدونة</h1>
+  <form class="hsearch" action="{{ base }}/search/" method="get" role="search" id="sForm">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr" for="q">كلمة البحث</label>
+    <input id="q" name="q" type="search" placeholder="اكتب كلمة أو عنواناً…" autocomplete="off" enterkeyhint="search">
+    <button type="submit">بحث</button>
+  </form>
+</div></header>
+<section class="sec"><div class="wrap">
+  <p class="s-count" id="sCount" role="status"></p>
+  <div class="grid" id="sResults"></div>
+  <noscript><p class="empty">البحث يحتاج تفعيل JavaScript. تقدر تتصفح <a href="{{ base }}/categories/">الأقسام</a>.</p></noscript>
+</div></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ base }}/assets/vendor/minisearch/minisearch.js" defer></script>
+<script src="{{ base }}/assets/js/search.js?v={{ v['js/search.js'] }}" defer></script>
+{% endblock %}

@@ -1,0 +1,5 @@
+[
+  { "slug": "maqalat", "name": "مقالات", "icon": "pen", "description": "" },
+  { "slug": "mawdooat-amma", "name": "موضوعات عامة", "icon": "compass", "description": "" },
+  { "slug": "malafat", "name": "ملفات", "icon": "file", "description": "" }
+]

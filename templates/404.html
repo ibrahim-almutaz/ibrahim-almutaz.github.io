@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% set title = "الصفحة غير موجودة" %}
+{% block main %}
+<section class="sec nf"><div class="wrap narrow">
+  <div class="nf-num">404</div>
+  <h1>الصفحة غير موجودة</h1>
+  <p>ممكن الرابط تغيّر أو انحذف. جرّب البحث أو ارجع للرئيسية.</p>
+  <form class="hsearch" action="{{ base }}/search/" method="get" role="search"><label class="sr" for="nq">ابحث</label><input id="nq" name="q" type="search" placeholder="ابحث في المدونة…"><button type="submit">بحث</button></form>
+  <p><a class="btn" href="{{ base }}/">الصفحة الرئيسية</a></p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% set description = site.bio %}
+{% block bodyclass %}home{% endblock %}
+{% block meta %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Blog","name":site.title,"url":url ~ "/","description":site.bio,"inLanguage":"ar","author":{"@type":"Person","name":site.author,"description":site.bio}}|tojson }}</script>
+{% endblock %}
+{% block main %}
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="pat" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">{{ site.tagline }}</p>
+    <h1 id="heroTitle"><span class="h-name">{{ site.title }}</span><span class="h-au">{{ site.author }}</span></h1>
+    <form class="hsearch" action="{{ base }}/search/" method="get" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="hq">ابحث في المدونة</label>
+      <input id="hq" name="q" type="search" placeholder="ابحث في المقالات والملفات…" autocomplete="off" enterkeyhint="search">
+      <button type="submit">بحث</button>
+    </form>
+    <ul class="facts" aria-label="أرقام المدونة">
+      <li><b>{{ published|length }}</b><span>{{ published|length|plural('post') }}</span></li>
+      {% if n_articles %}<li><b>{{ n_articles }}</b><span>{{ n_articles|plural('article') }}</span></li>{% endif %}
+      {% if n_files %}<li><b>{{ n_files }}</b><span>{{ n_files|plural('file') }} PDF</span></li>{% endif %}
+      <li><b>{{ nonempty|length }}</b><span>{{ nonempty|length|plural('cat') }}</span></li>
+    </ul>
+  </div>
+</section>
+
+{% if featured %}
+<section class="sec" aria-labelledby="featH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">مقال مختار</div><h2 id="featH">المقال المثبّت</h2></div></div>
+    <article class="featured{% if featured.cover %} has-cover{% endif %}">
+      {% if featured.cover %}<img src="{{ base }}{{ featured.cover }}" alt="" class="feat-cover" loading="lazy">{% endif %}
+      <div class="feat-body">
+        <div class="card-meta"><span class="chip">{{ featured.cat.name }}</span>{% if featured.type == 'pdf' %}<span class="chip chip-pdf">PDF</span>{% endif %}</div>
+        <h3 dir="auto"><a href="{{ featured.url }}">{{ featured.title }}</a></h3>
+        <p dir="auto">{{ featured.description }}</p>
+        <div class="card-foot">
+          {% if featured.date_greg %}<time datetime="{{ featured.date_iso }}"><bdi>{{ featured.date_greg }}</bdi></time>{% endif %}
+          {% if featured.type == 'article' %}<span>{{ featured.minutes }} {{ featured.minutes|plural('minute') }} قراءة</span>{% endif %}
+        </div>
+        <a class="btn" href="{{ featured.url }}">{{ 'اقرأ المقال' if featured.type == 'article' else 'افتح الملف' }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}
+
+{% if latest %}
+<section class="sec" aria-labelledby="latestH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">جديد المدونة</div><h2 id="latestH">أحدث المنشورات</h2></div></div>
+    <div class="grid">{% for p in latest %}{% include "_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec sec-soft" aria-labelledby="catsH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">تصفّح حسب الموضوع</div><h2 id="catsH">الأقسام</h2></div></div>
+    <div class="cat-grid">
+      {% for c in nonempty %}
+      <a class="cat-card" href="{{ base }}/categories/{{ c.slug }}/">
+        <span class="cat-ic">{% set icon = c.icon %}{% include "_icon.html" %}</span>
+        <b>{{ c.name }}</b>
+        <span class="cat-n">{{ count(c.posts|length, 'post') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="aboutH">
+  <div class="wrap">
+    <div class="about-strip">
+      <div>
+        <div class="kicker">تعريف بالكاتب</div>
+        <h2 id="aboutH">{{ site.author }}</h2>
+        <p>{{ site.bio }}</p>
+      </div>
+      <a class="btn btn-ghost" href="{{ base }}/about/">السيرة الذاتية</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

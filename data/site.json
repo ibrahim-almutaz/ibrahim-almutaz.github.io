@@ -1,0 +1,23 @@
+{
+  "title": "مدونة المعتاز",
+  "author": "أ. د. إبراهيم بن صالح المعتاز",
+  "authorShort": "أ. د. إبراهيم المعتاز",
+  "tagline": "مقالات تحليلية في الشؤون العلمية والتعليمية والتنموية",
+  "bio": "أ. د. إبراهيم بن صالح المعتاز، أستاذ الهندسة الكيميائية بجامعة الملك سعود، حاصل على الدكتوراه من جامعة ييل الأمريكية. متخصص في تحلية المياه ومعالجتها وكفاءة الطاقة، وله إسهامات بحثية واستشارية في قطاع المياه، وعضوية في مجالس ولجان علمية وتنظيمية وطنية ودولية. يهتم بقضايا التعليم العالي والبحث العلمي والحوكمة المؤسسية، وينشر مقالات تحليلية في الشؤون العلمية والتعليمية والتنموية.",
+  "about": "",
+  "url": "https://mohdalshehri.github.io/almutaz",
+  "lang": "ar",
+  "logo": "",
+  "photo": "",
+  "contact": { "email": "ialmutaz@gmail.com", "whatsapp": "", "x": "", "linkedin": "" },
+  "theme": { "preset": "academic", "primary": "#17365D", "secondary": "#344F70", "accent": "#D9B978", "bg": "#F7F3E8", "soft": "#DCE5EF", "ink": "#1B2A3F" },
+  "themeOriginal": { "preset": "academic", "primary": "#17365D", "secondary": "#344F70", "accent": "#D9B978", "bg": "#F7F3E8", "soft": "#DCE5EF", "ink": "#1B2A3F" },
+  "archiveCalendar": "gregorian",
+  "archiveMinPosts": 20,
+  "showArchive": false,
+  "postsPerPage": 12,
+  "goatcounter": "",
+  "appName": "مدونة المعتاز",
+  "appShortName": "مدونة المعتاز",
+  "version": 1
+}
