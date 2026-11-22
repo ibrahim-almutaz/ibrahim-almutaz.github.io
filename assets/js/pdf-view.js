@@ -13,7 +13,7 @@
     try {
       const lib = await import(box.dataset.lib);
       lib.GlobalWorkerOptions.workerSrc = box.dataset.worker;
-      const pdf = await lib.getDocument({ url: box.dataset.file, isEvalSupported: false }).promise;
+      const pdf = await lib.getDocument({ url: box.dataset.file, isEvalSupported: false, disableFontFace: true, useSystemFonts: false }).promise;
       status.remove();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const io = new IntersectionObserver((es) => es.forEach(async (e) => {
