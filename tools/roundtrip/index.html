@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/vendor/quill/quill.snow.css">
+<script src="../../assets/vendor/quill/quill.js"></script>
+<script src="../../assets/vendor/dompurify/purify.min.js"></script>
+<script src="../../assets/vendor/turndown/turndown.browser.umd.js"></script>
+<script src="../../assets/vendor/marked/marked.umd.js"></script>
+<script src="../../admin/js/convert.js"></script>
+</head><body><div id="ed"></div>
+<script>
+Conv.registerBlots(Quill);
+const quill = new Quill("#ed", { theme: "snow", modules: { toolbar: false },
+  formats: ["header", "bold", "italic", "list", "blockquote", "link", "divider", "figure", "pullquote"] });
+window.roundtrip = (md, n) => {
+  const out = [];
+  let cur = md;
+  for (let i = 0; i < n; i++) {
+    quill.setContents([]);
+    quill.clipboard.dangerouslyPasteHTML(0, Conv.mdToHtml(cur), "silent");
+    const delta = JSON.stringify(quill.getContents());
+    cur = Conv.htmlToMd(Conv.editorHtml(quill));
+    out.push({ md: cur, delta });
+  }
+  return out;
+};
+</script></body></html>

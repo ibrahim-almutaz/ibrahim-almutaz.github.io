@@ -235,8 +235,11 @@ def build(serve=False):
     # ===== المخرجات =====
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir()
-    for d in ("assets", "files", "images"):
+    for d in ("assets", "files", "images", "admin"):
         if (ROOT / d).exists(): shutil.copytree(ROOT / d, OUT / d)
+    # إعداد لوحة التحكم: المستودع والفرع (اللوحة تتعرف عليه تلقائياً)
+    owner, _, repo = str(site.get("repo") or "").partition("/")
+    (OUT / "admin/config.json").write_text(json.dumps({"owner": owner, "repo": repo, "siteUrl": url}, ensure_ascii=False), encoding="utf-8")
     for f in ROOT.glob("google*.html"):  # ملف التحقق من Search Console
         shutil.copy(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("")
@@ -332,7 +335,8 @@ def build(serve=False):
 
     # عن الكاتب والتواصل و404
     dated = [p["date_obj"] for p in published if p["date_obj"]]
-    page("about.html", "about/index.html", active="about", since=min(dated).year if dated else None,
+    about_html = "".join(f'<p dir="auto">{html.escape(par.strip())}</p>' for par in re.split(r"\n\s*\n", str(site.get("about") or "")) if par.strip())
+    page("about.html", "about/index.html", active="about", since=min(dated).year if dated else None, about_html=about_html,
          canonical=f"{url}/about/", og_image=f"{url}/assets/og.jpg")
     sitemap.append((f"{url}/about/", ""))
     if any((site.get("contact") or {}).values()):

@@ -365,3 +365,6 @@ mark{background:var(--t-accent-soft);color:inherit;border-radius:3px;padding:0 2
 .topics a[aria-current] small{background:var(--t-accent);color:var(--t-primary-dd)}
 .t-empty{padding:6px 14px;border-radius:999px;border:1px dashed var(--t-line-2);color:var(--t-muted)}
 .t-empty small{opacity:.7}
+
+/* ===== شريط المعاينة (لوحة التحكم) ===== */
+.preview-flag{position:sticky;top:0;z-index:50;background:var(--t-accent);color:var(--t-primary-dd);text-align:center;padding:8px 12px;font-weight:600;font-size:.9rem}

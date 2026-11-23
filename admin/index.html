@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة تحكم المدونة</title>
+<link rel="stylesheet" href="../assets/vendor/quill/quill.snow.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="icon" type="image/png" href="../assets/favicon-32.png">
+</head>
+<body>
+
+<!-- ===== الدخول ===== -->
+<main id="loginView" class="login" hidden>
+  <div class="login-card">
+    <div class="lg-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" class="bm-bg"/><circle cx="32" cy="32" r="21" class="bm-ring"/><path class="bm-nib" d="M32 13c6 7 9.5 13 9.5 18.5 0 4.6-2.7 8.2-6.5 9.6V49h-6v-7.9c-3.8-1.4-6.5-5-6.5-9.6C22.5 26 26 20 32 13z"/></svg></div>
+    <h1>لوحة تحكم المدونة</h1>
+    <p class="muted" id="repoLine"></p>
+    <form id="loginForm" autocomplete="off">
+      <label for="token">مفتاح الدخول</label>
+      <input id="token" type="password" dir="ltr" placeholder="github_pat_…" spellcheck="false" required>
+      <label class="check"><input type="checkbox" id="remember"> تذكرني على هذا الجهاز</label>
+      <button type="submit" class="btn btn-big" id="loginBtn">دخول</button>
+      <p class="msg" id="loginMsg" role="alert"></p>
+    </form>
+    <details class="help">
+      <summary>كيف أحصل على مفتاح الدخول؟</summary>
+      <ol>
+        <li>ادخل حسابك في GitHub، ثم افتح: <b>Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens</b>.</li>
+        <li>اضغط <b>Generate new token</b>، واكتب اسماً مثل «لوحة المدونة»، واختر مدة الصلاحية (مثلاً سنة).</li>
+        <li>في <b>Repository access</b> اختر <b>Only select repositories</b> ثم اختر مستودع المدونة فقط.</li>
+        <li>في <b>Permissions ← Repository permissions</b> اجعل <b>Contents</b> = <b>Read and write</b>.</li>
+        <li>اضغط <b>Generate token</b>، وانسخ المفتاح والصقه هنا.</li>
+      </ol>
+      <p class="muted">المفتاح يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub.</p>
+    </details>
+  </div>
+</main>
+
+<!-- ===== اللوحة ===== -->
+<div id="appView" hidden>
+  <header class="bar">
+    <div class="bar-in">
+      <div class="bar-brand"><b id="siteName">المدونة</b><small>لوحة التحكم</small></div>
+      <div class="deploy" id="deploy" hidden role="status"></div>
+      <a class="btn btn-ghost btn-sm" id="viewSite" target="_blank" rel="noopener">عرض المدونة ↗</a>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">خروج</button>
+    </div>
+    <nav class="tabs" aria-label="أقسام اللوحة">
+      <button type="button" data-tab="posts" class="on">المنشورات</button>
+      <button type="button" data-tab="new">+ منشور جديد</button>
+      <button type="button" data-tab="cats">الأقسام</button>
+      <button type="button" data-tab="theme">الهوية والألوان</button>
+      <button type="button" data-tab="settings">الإعدادات</button>
+      <button type="button" data-tab="history">السجل</button>
+    </nav>
+  </header>
+  <div class="notice" id="expiryNote" hidden></div>
+
+  <!-- المنشورات -->
+  <section class="view" id="v-posts">
+    <div class="space" id="space" hidden>
+      <div class="sp-top"><span>مساحة المدونة: <b id="spUsed"></b> من 1 جيجابايت</span><span class="muted" id="spFree"></span></div>
+      <div class="sp-bar"><i id="spBar"></i></div>
+      <p class="msg" id="spMsg"></p>
+    </div>
+    <div class="filters">
+      <input type="search" id="pSearch" placeholder="ابحث بالعنوان…" aria-label="بحث في المنشورات">
+      <select id="pStatus" aria-label="الحالة"><option value="">كل الحالات</option><option value="published">منشور</option><option value="draft">مسودة</option></select>
+      <select id="pCat" aria-label="القسم"><option value="">كل الأقسام</option></select>
+    </div>
+    <p class="muted" id="pCount"></p>
+    <ul class="plist" id="pList"></ul>
+  </section>
+
+  <!-- محرر المنشور -->
+  <section class="view" id="v-edit" hidden>
+    <div class="ed-head">
+      <h2 id="edTitle">منشور جديد</h2>
+      <div class="seg" role="radiogroup" aria-label="نوع المنشور">
+        <button type="button" data-type="article" class="on" role="radio" aria-checked="true">مقال نصي</button>
+        <button type="button" data-type="pdf" role="radio" aria-checked="false">ملف PDF</button>
+      </div>
+    </div>
+    <div class="ed-grid">
+      <div class="ed-main">
+        <label for="fTitle">العنوان</label>
+        <input id="fTitle" type="text" maxlength="200" required>
+        <div class="slug-line"><span class="muted">الرابط:</span> <code dir="ltr" id="slugView"></code> <button type="button" class="link" id="slugEdit">تعديل</button></div>
+        <input id="fSlug" type="text" dir="ltr" hidden placeholder="latin-letters-only">
+
+        <div id="pdfBox" hidden>
+          <label for="fPdf">ملف PDF</label>
+          <div class="file-row"><input id="fPdf" type="file" accept="application/pdf"><span class="muted" id="pdfInfo"></span></div>
+          <p class="hint">الحد الأقصى 100 ميجابايت. ويُفضّل أقل من 25 ميجابايت حتى يفتح بسرعة على الجوال.</p>
+        </div>
+
+        <label id="bodyLabel">نص المقال</label>
+        <div class="editor-wrap"><div id="toolbar">
+          <span class="ql-formats"><button type="button" class="ql-header" value="2" title="عنوان فرعي">ع</button><button type="button" class="ql-header" value="3" title="عنوان أصغر">ع٢</button></span>
+          <span class="ql-formats"><button type="button" class="ql-bold" title="عريض"></button><button type="button" class="ql-italic" title="مائل"></button><button type="button" class="ql-link" title="رابط"></button></span>
+          <span class="ql-formats"><button type="button" class="ql-list" value="bullet" title="قائمة نقطية"></button><button type="button" class="ql-list" value="ordered" title="قائمة رقمية"></button></span>
+          <span class="ql-formats"><button type="button" class="ql-blockquote" title="اقتباس"></button><button type="button" class="tb-btn" id="tbPull" title="اقتباس مميز">❝ مميز</button></span>
+          <span class="ql-formats"><button type="button" class="tb-btn" id="tbImg" title="صورة مع تعليق">🖼 صورة</button><button type="button" class="tb-btn" id="tbHr" title="فاصل">— فاصل</button></span>
+        </div><div id="editor"></div></div>
+        <p class="hint" id="bodyHint">الفقرة الإنجليزية تتعدل اتجاهها تلقائياً. «اقتباس مميز» يظهر بتصميم خاص مع زر مشاركة في حالة الواتس.</p>
+      </div>
+
+      <aside class="ed-side">
+        <div class="box">
+          <label for="fCat">القسم</label>
+          <select id="fCat"></select>
+          <div id="topicWrap" hidden><label for="fTopic">التصنيف</label><select id="fTopic"></select></div>
+          <label for="fTags">الوسوم <span class="muted">(افصل بينها بفاصلة)</span></label>
+          <input id="fTags" type="text" placeholder="التعليم العالي، البحث العلمي">
+          <label for="fDesc">وصف قصير <span class="muted">(للبطاقات ومحركات البحث)</span></label>
+          <textarea id="fDesc" rows="3" maxlength="300"></textarea>
+          <label for="fDate">تاريخ النشر الأصلي <span class="muted">(اختياري)</span></label>
+          <input id="fDate" type="date">
+          <p class="hint">اتركه فارغاً للمنشور الجديد، ويُسجَّل تلقائياً عند النشر. وللمقال القديم ضع تاريخ نشره الأصلي.</p>
+          <label class="check"><input type="checkbox" id="fFeatured"> تثبيت في الرئيسية</label>
+          <label class="check" id="bookWrap" hidden><input type="checkbox" id="fBook"> مؤلَّف أو إصدار (يظهر في «المؤلفات»)</label>
+        </div>
+        <div class="box">
+          <label>صورة الغلاف <span class="muted">(اختياري)</span></label>
+          <div class="cover" id="coverBox"><span class="muted">بدون غلاف</span></div>
+          <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="coverUp">رفع صورة</button><button type="button" class="btn btn-ghost btn-sm" id="coverLib">من الصور السابقة</button><button type="button" class="link danger" id="coverDel" hidden>إزالة</button></div>
+          <input type="file" id="coverFile" accept="image/*" hidden>
+        </div>
+        <div class="box acts">
+          <p class="state" id="edState"></p>
+          <button type="button" class="btn btn-big" id="btnPublish">نشر</button>
+          <button type="button" class="btn btn-ghost" id="btnDraft">حفظ كمسودة</button>
+          <button type="button" class="btn btn-ghost" id="btnPreview">معاينة</button>
+          <button type="button" class="btn btn-ghost" id="btnUnpublish" hidden>إلغاء النشر (تحويل لمسودة)</button>
+          <button type="button" class="link" id="btnVersions" hidden>النسخ السابقة</button>
+          <button type="button" class="link danger" id="btnDelete" hidden>حذف المنشور</button>
+          <p class="msg" id="edMsg" role="alert"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- الأقسام -->
+  <section class="view" id="v-cats" hidden>
+    <h2>الأقسام</h2>
+    <p class="muted">رتّب الأقسام بالأسهم. القسم اللي فيه منشورات ما يُحذف إلا بعد نقلها لقسم آخر.</p>
+    <div id="catList"></div>
+    <div class="row"><button type="button" class="btn btn-ghost" id="catAdd">+ قسم جديد</button><button type="button" class="btn" id="catSave">حفظ الأقسام</button></div>
+    <p class="msg" id="catMsg" role="alert"></p>
+  </section>
+
+  <!-- الهوية -->
+  <section class="view" id="v-theme" hidden>
+    <h2>الهوية والألوان</h2>
+    <div class="th-grid">
+      <div>
+        <h3>هويات جاهزة</h3>
+        <div class="presets" id="presets"></div>
+        <h3>ألوان مخصصة</h3>
+        <div class="colors" id="colors"></div>
+        <p class="msg" id="thMsg" role="alert"></p>
+        <div class="row"><button type="button" class="btn" id="thSave">حفظ الألوان</button><button type="button" class="btn btn-ghost" id="thReset">رجوع للهوية الأصلية</button></div>
+      </div>
+      <div>
+        <h3>معاينة حيّة</h3>
+        <div class="mock" id="mock">
+          <div class="mk-top"><span class="mk-logo"></span><b class="mk-name"></b><span class="mk-nav"><i>الرئيسية</i><i class="on">مقالات</i><i>السيرة</i></span></div>
+          <div class="mk-hero"><small class="mk-eyebrow"></small><b class="mk-title"></b><span class="mk-au"></span><span class="mk-search">ابحث في المقالات… <i>بحث</i></span></div>
+          <div class="mk-body"><div class="mk-card"><span class="mk-chip">التعليم والأكاديمية</span><b>عنوان مقال للمعاينة</b><p>هذا نص تجريبي يوضّح شكل الكتابة على الخلفية بالألوان المختارة.</p><a>اقرأ المقال</a></div><div class="mk-quote">«اقتباس مميز بتصميم خاص»</div></div>
+          <div class="mk-foot">تصميم وإعداد: محمد الشهري</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section class="view" id="v-settings" hidden>
+    <h2>الإعدادات</h2>
+    <div class="set-grid">
+      <div class="box">
+        <h3>الهوية</h3>
+        <label for="sTitle">اسم المدونة</label><input id="sTitle" type="text">
+        <label for="sTagline">العبارة فوق الاسم</label><input id="sTagline" type="text">
+        <label for="sAuthor">اسم الكاتب مع اللقب</label><input id="sAuthor" type="text">
+        <label for="sBio">النبذة</label><textarea id="sBio" rows="5"></textarea>
+      </div>
+      <div class="box">
+        <h3>صفحة «السيرة الذاتية»</h3>
+        <label>الصورة الشخصية <span class="muted">(اختياري)</span></label>
+        <div class="cover small" id="photoBox"><span class="muted">بدون صورة</span></div>
+        <div class="row"><button type="button" class="btn btn-ghost btn-sm" id="photoUp">رفع صورة</button><button type="button" class="link danger" id="photoDel" hidden>إزالة</button></div>
+        <input type="file" id="photoFile" accept="image/*" hidden>
+        <label for="sAbout">نص إضافي في الصفحة <span class="muted">(فقرات، تفصل بينها بسطر فارغ)</span></label>
+        <textarea id="sAbout" rows="8"></textarea>
+      </div>
+      <div class="box">
+        <h3>التواصل</h3>
+        <label for="sEmail">البريد الإلكتروني</label><input id="sEmail" type="email" dir="ltr">
+        <label for="sWa">واتساب <span class="muted">(بالصيغة الدولية مثل 9665xxxxxxxx)</span></label><input id="sWa" type="text" dir="ltr" inputmode="numeric">
+        <label for="sX">حساب X <span class="muted">(بدون @)</span></label><input id="sX" type="text" dir="ltr">
+        <label for="sIn">رابط لينكدإن</label><input id="sIn" type="url" dir="ltr">
+      </div>
+    </div>
+    <div class="row"><button type="button" class="btn" id="setSave">حفظ الإعدادات</button></div>
+    <p class="msg" id="setMsg" role="alert"></p>
+  </section>
+
+  <!-- السجل -->
+  <section class="view" id="v-history" hidden>
+    <h2>السجل</h2>
+    <p class="muted">آخر 30 تعديلاً. اضغط على أي تعديل لعرض ملفاته، وتقدر تسترجع أي ملف كما كان قبل هذا التعديل.</p>
+    <ul class="hlist" id="hList"></ul>
+  </section>
+</div>
+
+<!-- نوافذ -->
+<dialog id="dlg"><form method="dialog" class="dlg"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><div class="row end" id="dlgActs"></div></form></dialog>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="busy" id="busy" hidden><div class="busy-card"><span class="spin"></span><p id="busyMsg">جارٍ الحفظ…</p></div></div>
+
+<script src="../assets/vendor/quill/quill.js"></script>
+<script src="../assets/vendor/dompurify/purify.min.js"></script>
+<script src="../assets/vendor/turndown/turndown.browser.umd.js"></script>
+<script src="../assets/vendor/marked/marked.umd.js"></script>
+<script src="../assets/vendor/js-yaml/js-yaml.min.js"></script>
+<script src="js/convert.js"></script>
+<script src="js/gh.js"></script>
+<script src="js/util.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

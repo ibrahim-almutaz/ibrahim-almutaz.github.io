@@ -54,6 +54,11 @@ def validate():
     for k in ("title", "author", "url"):
         if not str(site.get(k, "")).strip():
             err("data/site.json", f"الحقل «{k}» فاضي")
+    for k in ("bio", "about", "tagline", "title", "author"):
+        if BAD_TAG.search(str(site.get(k) or "")) or BAD_ATTR.search(str(site.get(k) or "")):
+            err("data/site.json", f"الحقل «{k}» فيه وسوم غير مسموحة")
+    if site.get("repo") and not re.match(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$", str(site["repo"])):
+        err("data/site.json", "الحقل repo لازم يكون بالشكل: الحساب/المستودع")
     for e in themelib.check(site.get("theme")):
         err("الهوية والألوان", e)
 

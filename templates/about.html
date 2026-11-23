@@ -12,7 +12,7 @@
   </div>
   <div class="prose">
     <p dir="auto">{{ site.bio }}</p>
-    {% if site.about %}{{ site.about|safe }}{% endif %}
+    {{ about_html|safe }}
   </div>
   {% if site.contact.email %}<p class="about-contact"><a class="btn btn-ghost" href="{{ base }}/contact/">للتواصل</a></p>{% endif %}
 </div></section>
