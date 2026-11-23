@@ -5,7 +5,7 @@
 <section class="sec"><div class="wrap">
   <div class="cat-grid">
     {% for c in nonempty %}
-    <a class="cat-card" href="{{ base }}/categories/{{ c.slug }}/"><span class="cat-ic">{% set icon = c.icon %}{% include "_icon.html" %}</span><b>{{ c.name }}</b><span class="cat-n">{{ count(c.posts|length, 'post') }}</span></a>
+    <a class="cat-card" href="{{ base }}/categories/{{ c.slug }}/"><span class="cat-ic">{% set icon = c.icon %}{% include "_icon.html" %}</span><b>{{ c.name }}</b><span class="cat-n">{{ count(c.posts|length, 'post') if c.posts else 'قريباً' }}</span></a>
     {% endfor %}
   </div>
 </div></section>

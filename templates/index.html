@@ -32,7 +32,7 @@
     <article class="featured{% if featured.cover %} has-cover{% endif %}">
       {% if featured.cover %}<img src="{{ base }}{{ featured.cover }}" alt="" class="feat-cover" loading="lazy">{% endif %}
       <div class="feat-body">
-        <div class="card-meta"><span class="chip">{{ featured.cat.name }}</span>{% if featured.type == 'pdf' %}<span class="chip chip-pdf">PDF</span>{% endif %}</div>
+        <div class="card-meta"><span class="chip">{{ featured.topic_obj.name if featured.topic_obj else featured.cat.name }}</span>{% if featured.type == 'pdf' %}<span class="chip chip-pdf">PDF</span>{% endif %}</div>
         <h3 dir="auto"><a href="{{ featured.url }}">{{ featured.title }}</a></h3>
         <p dir="auto">{{ featured.description }}</p>
         <div class="card-foot">
@@ -63,7 +63,7 @@
       <a class="cat-card" href="{{ base }}/categories/{{ c.slug }}/">
         <span class="cat-ic">{% set icon = c.icon %}{% include "_icon.html" %}</span>
         <b>{{ c.name }}</b>
-        <span class="cat-n">{{ count(c.posts|length, 'post') }}</span>
+        <span class="cat-n">{{ count(c.posts|length, 'post') if c.posts else 'قريباً' }}</span>
       </a>
       {% endfor %}
     </div>

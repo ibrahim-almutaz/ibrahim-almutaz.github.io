@@ -3,6 +3,7 @@ title: "رفاه أعضاء هيئة التدريس في الجامعات الس
 slug: faculty-wellbeing-saudi-universities
 type: article
 category: maqalat
+topic: education-academia
 tags: [التعليم العالي, الرفاه الأكاديمي, حوكمة الجامعات]
 date: ""
 updated: ""

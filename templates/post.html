@@ -18,7 +18,7 @@
   <header class="art-head">
     <div class="pat" aria-hidden="true"></div>
     <div class="wrap narrow">
-      <nav class="crumbs" aria-label="مسار الصفحة"><a href="{{ base }}/">الرئيسية</a><span>›</span><a href="{{ base }}/categories/{{ p.cat.slug }}/">{{ p.cat.name }}</a></nav>
+      <nav class="crumbs" aria-label="مسار الصفحة"><a href="{{ base }}/">الرئيسية</a><span>›</span><a href="{{ base }}/categories/{{ p.cat.slug }}/">{{ p.cat.name }}</a>{% if p.topic_obj %}<span>›</span><a href="{{ base }}/categories/{{ p.cat.slug }}/{{ p.topic_obj.slug }}/">{{ p.topic_obj.name }}</a>{% endif %}</nav>
       <h1 dir="auto">{{ p.title }}</h1>
       <div class="art-meta">
         <span class="au">{{ site.author }}</span>
@@ -71,7 +71,7 @@
 
     <div class="art-end">
       <span class="sig">{{ site.author }}</span>
-      <a class="chip" href="{{ base }}/categories/{{ p.cat.slug }}/">{{ p.cat.name }}</a>
+      <a class="chip" href="{{ base }}/categories/{{ p.cat.slug }}/{% if p.topic_obj %}{{ p.topic_obj.slug }}/{% endif %}">{{ p.topic_obj.name if p.topic_obj else p.cat.name }}</a>
     </div>
   </div>
 </article>

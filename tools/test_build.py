@@ -18,7 +18,7 @@ def copy():
 
 def post(d, slug, title, date="", status="published", body="نص تجريبي للاختبار."):
     (d / "content/posts" / f"{slug}.md").write_text(
-        f'---\ntitle: "{title}"\nslug: {slug}\ntype: article\ncategory: maqalat\ntags: []\ndate: "{date}"\nupdated: ""\n'
+        f'---\ntitle: "{title}"\nslug: {slug}\ntype: article\ncategory: maqalat\ntopic: misc\ntags: []\ndate: "{date}"\nupdated: ""\n'
         f'cover: ""\ndescription: ""\nfeatured: false\nstatus: {status}\n---\n\n{body}\n', encoding="utf-8")
 
 

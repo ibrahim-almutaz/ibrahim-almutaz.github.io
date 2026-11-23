@@ -4,7 +4,7 @@ slug: kpis-achievement-or-illusion
 type: pdf
 file: /files/pdf/kpis-achievement-or-illusion.pdf
 book: false
-category: malafat
+category: mukhtarat
 tags: [مؤشرات الأداء, الإدارة, القياس]
 date: "2026-11-13"
 updated: ""

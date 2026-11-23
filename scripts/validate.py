@@ -57,8 +57,12 @@ def validate():
     for e in themelib.check(site.get("theme")):
         err("الهوية والألوان", e)
 
-    cslugs = set()
+    cslugs, ctopics = set(), {}
     for c in cats:
+        ctopics[c.get("slug", "")] = {t.get("slug") for t in (c.get("topics") or [])}
+        for tp in c.get("topics") or []:
+            if not SLUG.match(str(tp.get("slug", ""))) or not str(tp.get("name", "")).strip():
+                err("data/categories.json", f"تصنيف غير صالح داخل القسم «{c.get('slug')}»: {tp}")
         s = c.get("slug", "")
         if not SLUG.match(s):
             err("data/categories.json", f"رابط القسم «{s}» لازم يكون حروفاً لاتينية صغيرة وأرقاماً وشرطة فقط")
@@ -86,6 +90,12 @@ def validate():
             err(where, "العنوان (title) فاضي")
         if meta.get("category") not in cslugs:
             err(where, f"القسم «{meta.get('category')}» غير موجود في data/categories.json")
+        tps = ctopics.get(meta.get("category"))
+        if tps:
+            if meta.get("topic") not in tps:
+                err(where, f"التصنيف (topic) «{meta.get('topic') or ''}» لازم يكون واحداً من تصنيفات القسم: {', '.join(sorted(tps))}")
+        elif meta.get("topic"):
+            err(where, f"القسم «{meta.get('category')}» ما فيه تصنيفات، احذف الحقل topic")
         if meta.get("status") not in ("draft", "published"):
             err(where, "الحالة (status) لازم تكون draft أو published")
         typ = meta.get("type")

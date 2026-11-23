@@ -2,7 +2,7 @@
   <a class="card-link" href="{{ p.url }}">
     {% if p.cover %}<img class="card-cover" src="{{ base }}{{ p.cover }}" alt="" loading="lazy" decoding="async">{% endif %}
     <div class="card-body">
-      <div class="card-meta"><span class="chip">{{ p.cat.name }}</span>{% if p.type == 'pdf' %}<span class="chip chip-pdf">PDF</span>{% endif %}</div>
+      <div class="card-meta"><span class="chip">{{ p.topic_obj.name if p.topic_obj else p.cat.name }}</span>{% if p.type == 'pdf' %}<span class="chip chip-pdf">PDF</span>{% endif %}</div>
       <h3 dir="auto">{{ p.title }}</h3>
       <p dir="auto">{{ p.description|crop(150) }}</p>
       <div class="card-foot">

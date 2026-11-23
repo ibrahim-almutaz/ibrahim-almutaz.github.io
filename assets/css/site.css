@@ -358,3 +358,10 @@ mark{background:var(--t-accent-soft);color:inherit;border-radius:3px;padding:0 2
 .sc-prev img{width:100%;height:100%;object-fit:contain;display:block}
 .sc-note{font-size:.88rem;color:var(--t-muted);text-align:center;margin:10px 0}
 .sc-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ===== تصنيفات القسم (مثل: مقالات ← التعليم والأكاديمية) ===== */
+.topics{gap:8px}
+.topics small{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;margin-inline-start:4px;border-radius:999px;background:var(--t-soft);color:var(--t-head);font-size:.75rem}
+.topics a[aria-current] small{background:var(--t-accent);color:var(--t-primary-dd)}
+.t-empty{padding:6px 14px;border-radius:999px;border:1px dashed var(--t-line-2);color:var(--t-muted)}
+.t-empty small{opacity:.7}

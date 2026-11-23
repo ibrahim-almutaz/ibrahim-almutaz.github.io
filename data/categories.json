@@ -1,5 +1,14 @@
 [
-  { "slug": "maqalat", "name": "مقالات", "icon": "pen", "description": "" },
-  { "slug": "mawdooat-amma", "name": "موضوعات عامة", "icon": "compass", "description": "" },
-  { "slug": "malafat", "name": "ملفات", "icon": "file", "description": "" }
+  {
+    "slug": "maqalat", "name": "مقالات", "icon": "pen", "description": "",
+    "topics": [
+      { "slug": "education-academia", "name": "التعليم والأكاديمية" },
+      { "slug": "digital-awareness", "name": "الوعي الرقمي" },
+      { "slug": "environment-water", "name": "البيئة والمياه" },
+      { "slug": "islamic-reflections", "name": "تأملات إسلامية" },
+      { "slug": "misc", "name": "متفرقات" }
+    ]
+  },
+  { "slug": "mukhtarat", "name": "مختارات", "icon": "book", "description": "" },
+  { "slug": "abhath", "name": "أبحاث علمية", "icon": "flask", "description": "", "alwaysShow": true }
 ]

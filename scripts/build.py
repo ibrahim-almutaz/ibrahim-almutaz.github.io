@@ -194,6 +194,10 @@ def build(serve=False):
         cat_by[p["category"]]["posts"].append(p)
         p["cat"] = cat_by[p["category"]]
     cat_list = [cat_by[c["slug"]] for c in cats]
+    for c in cat_list:  # التصنيفات الفرعية داخل القسم (مثل: مقالات ← التعليم والأكاديمية)
+        c["topics"] = [dict(tp, posts=[q for q in c["posts"] if q.get("topic") == tp["slug"]]) for tp in (c.get("topics") or [])]
+    for p in published:
+        p["topic_obj"] = next((tp for tp in p["cat"]["topics"] if tp["slug"] == p.get("topic")), None)
 
     stats = {}
     sp = ROOT / "data/stats.json"
@@ -213,7 +217,7 @@ def build(serve=False):
     featured = next((p for p in published if p["featured"]), published[0] if published else None)
 
     # ===== القائمة الرئيسية (لا تزيد على 6، وأي عنصر بلا محتوى يختفي) =====
-    nonempty = [c for c in cat_list if c["posts"]]
+    nonempty = [c for c in cat_list if c["posts"] or c.get("alwaysShow")]
     tail = []
     if books: tail.append({"key": "books", "label": "المؤلفات", "href": f"{base}/books/"})
     if show_archive: tail.append({"key": "archive", "label": "الأرشيف", "href": f"{base}/archive/"})
@@ -278,7 +282,22 @@ def build(serve=False):
     sitemap.append((f"{url}/categories/", ""))
     for c in cat_list:
         if not c["posts"]:
+            if c.get("alwaysShow"):  # قسم مطلوب في القائمة حتى لو فاضي ← صفحة «قريباً»
+                rel = f"categories/{c['slug']}/"
+                page("category.html", rel + "index.html", active="cat:" + c["slug"], c=c, items=[], order="new", page_no=1, pages=1,
+                     cbase=f"{base}/{rel}", prefix={"new": ""}, topic=None, canonical=f"{url}/{rel}", og_image=f"{url}/assets/og.jpg")
             continue  # قسم بلا منشورات ما تتولّد له صفحة
+        if c["topics"]:  # القسم مقسّم بتصنيفات: «الكل» + صفحة لكل تصنيف فيه منشورات
+            groups = [(None, c["posts"], "")] + [(tp, tp["posts"], tp["slug"] + "/") for tp in c["topics"] if tp["posts"]]
+            for tp, lst, sub in groups:
+                pages = max(1, math.ceil(len(lst) / per))
+                for i in range(pages):
+                    rel = f"categories/{c['slug']}/{sub}" + (f"page/{i + 1}/" if i else "")
+                    page("category.html", rel + "index.html", active="cat:" + c["slug"], c=c, items=lst[i * per:(i + 1) * per],
+                         order="new", page_no=i + 1, pages=pages, cbase=f"{base}/categories/{c['slug']}/{sub}", prefix={"new": ""},
+                         topic=tp, canonical=f"{url}/{rel}", og_image=f"{url}/assets/og.jpg")
+                    sitemap.append((f"{url}/{rel}", ""))
+            continue
         orders = {"new": c["posts"], "old": sorted(c["posts"], key=key_new)}
         orders["old"] = [p for p in orders["old"] if p["date_obj"]] + [p for p in orders["old"] if not p["date_obj"]]
         if stats:
@@ -289,7 +308,7 @@ def build(serve=False):
             for i in range(pages):
                 rel = f"categories/{c['slug']}/{prefix[o]}" + (f"page/{i + 1}/" if i else "")
                 page("category.html", rel + "index.html", active="cat:" + c["slug"], c=c, items=lst[i * per:(i + 1) * per],
-                     order=o, page_no=i + 1, pages=pages, cbase=f"{base}/categories/{c['slug']}/", prefix=prefix,
+                     order=o, page_no=i + 1, pages=pages, cbase=f"{base}/categories/{c['slug']}/", prefix=prefix, topic=None,
                      canonical=f"{url}/{rel}", og_image=f"{url}/assets/og.jpg")
                 if o == "new": sitemap.append((f"{url}/{rel}", ""))
 
