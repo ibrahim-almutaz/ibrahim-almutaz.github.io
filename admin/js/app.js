@@ -206,7 +206,8 @@
     $("fDesc").value = m.description || "";
     $("fDate").value = m.date ? String(m.date).slice(0, 10) : "";
     $("fFeatured").checked = !!m.featured; $("fBook").checked = !!m.book;
-    $("fPdf").value = ""; $("pdfInfo").textContent = m.file ? "الملف الحالي: " + m.file.split("/").pop() : "";
+    $("fPdf").value = ""; $("pdfInfo").textContent = m.file ? "الملف الحالي: " + m.file.split("/").pop() : "لم يُختر ملف";
+    $("pdfPick").textContent = m.file ? "استبدال الملف" : "اختيار ملف PDF";
     renderCover();
     App.quill.setContents([]);
     if (post) App.quill.clipboard.dangerouslyPasteHTML(0, Conv.mdToHtml(post.body, srcFor), "silent");
@@ -670,6 +671,7 @@
       say("edMsg", f.size > 25 * 1048576 ? "warn" : "", f.size > 25 * 1048576 ? "تنبيه: الملف كبير (" + U.mb(f.size) + ")، وقد يتأخر فتحه على الجوال. يُفضّل ضغطه." : "");
       if (!$("fTitle").value.trim()) { $("fTitle").value = f.name.replace(/\.pdf$/i, ""); updateSlugView(); }
     });
+    $("pdfPick").onclick = () => $("fPdf").click();
     $("coverUp").onclick = () => $("coverFile").click();
     $("coverFile").addEventListener("change", async () => { const f = $("coverFile").files[0]; $("coverFile").value = ""; if (!f) return; const p = await addImage(f, "cover"); if (p) { App.cur.cover = p; renderCover(); } });
     $("coverLib").onclick = async () => { const p = await pickFromLibrary(); if (p) { App.cur.cover = p; renderCover(); } };
