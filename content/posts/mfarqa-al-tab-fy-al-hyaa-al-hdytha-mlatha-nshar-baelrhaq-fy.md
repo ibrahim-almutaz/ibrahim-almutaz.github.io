@@ -1,5 +1,5 @@
 ---
-title: "مفارقة التعب في الحياة الحديثة: ملاذا نشعر باإلرهاق في عصر الراحة التقنية ؟"
+title: "مفارقة التعب في الحياة الحديثة: لماذا نشعر بالإرهاق في عصر الراحة التقنية؟"
 slug: "mfarqa-al-tab-fy-al-hyaa-al-hdytha-mlatha-nshar-baelrhaq-fy"
 type: "pdf"
 file: "/files/pdf/mfarqa-al-tab-fy-al-hyaa-al-hdytha-mlatha-nshar-baelrhaq-fy.pdf"
