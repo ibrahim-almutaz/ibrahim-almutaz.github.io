@@ -152,7 +152,7 @@ with sync_playwright() as pw:
     # ===== الدخول =====
     check("صفحة الدخول تظهر", pg.is_visible("#loginView"))
     pg.fill("#token", "github_pat_TEST"); pg.click("#loginBtn"); pg.wait_for_selector("#appView:not([hidden])")
-    check("الدخول وعرض المنشورات", pg.locator(".pitem").count() == 2)
+    check("الدخول وعرض المنشورات", pg.locator(".pitem").count() == len(list((ROOT / "content/posts").glob("*.md"))))
     check("مؤشر المساحة يظهر", pg.is_visible("#space"))
 
     # ===== مقال نصي جديد مع غلاف وصورة داخل النص =====
