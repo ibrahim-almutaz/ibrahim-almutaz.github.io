@@ -26,16 +26,18 @@
       <button type="submit" class="btn btn-big" id="loginBtn">دخول</button>
       <p class="msg" id="loginMsg" role="alert"></p>
     </form>
-    <details class="help">
-      <summary>كيف أحصل على مفتاح الدخول؟</summary>
-      <ol>
-        <li>ادخل حسابك في GitHub، ثم افتح: <b>Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens</b>.</li>
-        <li>اضغط <b>Generate new token</b>، واكتب اسماً مثل «لوحة المدونة»، واختر مدة الصلاحية (مثلاً سنة).</li>
-        <li>في <b>Repository access</b> اختر <b>Only select repositories</b> ثم اختر مستودع المدونة فقط.</li>
-        <li>في <b>Permissions ← Repository permissions</b> اجعل <b>Contents</b> = <b>Read and write</b>.</li>
-        <li>اضغط <b>Generate token</b>، وانسخ المفتاح والصقه هنا.</li>
+    <details class="help" id="help">
+      <summary>ما عندك مفتاح؟ أنشئه في دقيقة</summary>
+      <ol class="steps">
+        <li><b>اضغط الزر:</b>
+          <a class="btn btn-gh" id="tokenLink" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">إنشاء مفتاح جديد في GitHub ↗</a>
+          <span class="muted">تنفتح صفحة GitHub والاسم والمدة والصلاحية معبّأة جاهزة. لو طلب منك تسجيل الدخول، سجّل دخولك بحسابك.</span></li>
+        <li><b>اختر المستودع:</b> عند <code dir="ltr">Repository access</code> اختر <code dir="ltr">Only select repositories</code>، ثم من القائمة اختر <code dir="ltr" class="repo-name"></code> فقط.</li>
+        <li><b>تأكد من الصلاحية:</b> عند <code dir="ltr">Permissions</code> لازم تكون <code dir="ltr">Contents</code> = <code dir="ltr">Read and write</code>.</li>
+        <li><b>أنشئ المفتاح:</b> انزل لآخر الصفحة واضغط الزر الأخضر <code dir="ltr">Generate token</code>، ثم أكّد.</li>
+        <li><b>انسخه والصقه هنا:</b> يبدأ بـ <code dir="ltr">github_pat_</code>. انسخه فوراً لأن GitHub يعرضه مرة واحدة فقط، والصقه في خانة «مفتاح الدخول» فوق.</li>
       </ol>
-      <p class="muted">المفتاح يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub.</p>
+      <p class="muted">المفتاح يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub. وإذا انتهت صلاحيته أنشئ مفتاحاً جديداً بنفس الخطوات.</p>
     </details>
   </div>
 </main>

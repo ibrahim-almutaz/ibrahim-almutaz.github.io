@@ -47,6 +47,11 @@
     }
     $("repoLine").textContent = "المستودع: " + App.cfg.owner + "/" + App.cfg.repo;
     $("viewSite").href = siteUrl("/");
+    // رابط إنشاء المفتاح معبّأ مسبقاً (الاسم والمدة والصلاحية)
+    $("tokenLink").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
+      name: "لوحة المدونة", description: "مفتاح لوحة تحكم المدونة (" + App.cfg.owner + "/" + App.cfg.repo + ")",
+      target_name: App.cfg.owner, expires_in: "365", contents: "write" }).toString();
+    document.querySelectorAll(".repo-name").forEach((e) => (e.textContent = App.cfg.owner + "/" + App.cfg.repo));
     const saved = GH.saved();
     if (saved) { $("loginView").hidden = true; await login(saved, null, true); }
     else $("loginView").hidden = false;
