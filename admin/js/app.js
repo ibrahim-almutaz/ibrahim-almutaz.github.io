@@ -445,7 +445,7 @@
     }
     if (run && run.conclusion === "success") {
       el.className = "deploy ok";
-      el.innerHTML = "نُشر ✓ " + (path ? '<a target="_blank" rel="noopener" href="' + esc(siteUrl(path)) + '">عرض</a>' : "");
+      el.innerHTML = "نُشر ✓ " + (path ? '<a target="_blank" rel="noopener" href="' + esc(siteUrl(path) + "?v=" + sha.slice(0, 7)) + '">عرض</a>' : "");
       setTimeout(() => { if (el.classList.contains("ok")) el.hidden = true; }, 60000);
     } else if (run && run.status === "completed") {
       const step = await GH.failedStep(run);

@@ -18,7 +18,8 @@ self.addEventListener("fetch", (e) => {
   }
   const page = r.mode === "navigate" || /\.json$/i.test(u.pathname);
   if (!page) return; // CSS وJS: من المتصفح نفسه (أرقام الإصدار ?v= تكفي)
-  e.respondWith(fetch(r).then((res) => {
+  // no-cache: يتحقق من الخادم كل مرة، فيظهر أي تعديل جديد فوراً بدل انتظار كاش المتصفح
+  e.respondWith(fetch(r, { cache: "no-cache" }).then((res) => {
     if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(r, cp)); }
     return res;
   }).catch(() => caches.match(r).then((hit) => hit || caches.match("{{ base }}/404.html"))));

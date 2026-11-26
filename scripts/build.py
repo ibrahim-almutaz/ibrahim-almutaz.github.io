@@ -240,6 +240,18 @@ def build(serve=False):
     # إعداد لوحة التحكم: المستودع والفرع (اللوحة تتعرف عليه تلقائياً)
     owner, _, repo = str(site.get("repo") or "").partition("/")
     (OUT / "admin/config.json").write_text(json.dumps({"owner": owner, "repo": repo, "siteUrl": url}, ensure_ascii=False), encoding="utf-8")
+    # ضغط ملفات PDF المنشورة (الأصل في المستودع ما يتغير)
+    import pdfshrink
+    saved = 0
+    for src in sorted((ROOT / "files").rglob("*.pdf")):
+        dst = OUT / src.relative_to(ROOT)
+        n = pdfshrink.shrink(src, dst, ROOT / ".cache/pdf")
+        saved += src.stat().st_size - n
+    for p in posts:
+        if p["type"] == "pdf" and (OUT / p["file"].lstrip("/")).exists():
+            p["file_size"] = (OUT / p["file"].lstrip("/")).stat().st_size
+    if saved > 0:
+        print(f"• ضغط ملفات PDF وفّر {saved / 1048576:.1f} ميجابايت")
     for f in ROOT.glob("google*.html"):  # ملف التحقق من Search Console
         shutil.copy(f, OUT / f.name)
     (OUT / ".nojekyll").write_text("")

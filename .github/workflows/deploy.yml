@@ -23,6 +23,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: كاش الملفات المضغوطة
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: pdf-${{ hashFiles('files/**/*.pdf') }}
+          restore-keys: pdf-
       - name: تثبيت المتطلبات
         run: pip install -r requirements.txt
       - name: التحقق من البيانات وبناء الصفحات
