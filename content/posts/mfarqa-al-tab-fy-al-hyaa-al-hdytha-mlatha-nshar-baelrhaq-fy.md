@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/mfarqa-al-tab-fy-al-hyaa-al-hdytha-mlatha-nshar-baelrhaq-fy.pdf"
 book: false
 category: "maqalat"
-topic: "environment-water"
+topic: "digital-awareness"
 tags: []
 date: "2026-11-26T12:05:18+03:00"
-updated: ""
+updated: "2026-11-26T12:06:27+03:00"
 cover: ""
 description: ""
 featured: false
