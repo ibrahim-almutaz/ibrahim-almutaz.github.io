@@ -88,5 +88,6 @@
 </footer>
 <script src="{{ base }}/assets/js/site.js?v={{ v['js/site.js'] }}" defer></script>
 {% block scripts %}{% endblock %}
+{% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 </body>
 </html>
