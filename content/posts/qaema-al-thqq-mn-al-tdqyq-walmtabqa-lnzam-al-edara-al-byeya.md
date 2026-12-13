@@ -6,7 +6,7 @@ category: "maqalat"
 topic: "environment-water"
 tags: ["نظام الإدارة البيئية (EMS)", "المواصفة ISO 14001:2026", "قائمة التحقق والتدقيق", "المطابقة والأدلة الموضوعية", "التحسين المستمر."]
 date: "2026-12-13T14:28:27+03:00"
-updated: ""
+updated: "2026-12-13T14:33:04+03:00"
 cover: ""
 description: "التعريف عملية للتدقيق والمطابقة وفق المواصفة ISO 14001:2026 تحوّل متطلبات البنود (4–10) إلى أسئلة استقصائية مدعومة بالأدلة الموضوعية لتقييم فاعلية نظام الإدارة البيئية ودعم التحسين المستمر."
 featured: false
@@ -22,6 +22,8 @@ status: "published"
 أ. د. إبراهيم بن صالح المعتاز
 
 ISO 14001:2026 Environmental Management System (EMS) Audit and Conformity Checklist
+
+<https://lnkd.in/p/dPg9h__T>
 
 This ISO 14001:2026 Environmental Management System (EMS) Audit and Conformity Checklist is proposed as a practical tool to support organizations, auditors, environmental professionals, and students in systematically evaluating the implementation and effectiveness of an EMS against the requirements of ISO 14001:2026.
 
