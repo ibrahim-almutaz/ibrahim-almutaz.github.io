@@ -5,7 +5,7 @@ type: "article"
 category: "abhath"
 tags: ["التحلية النووية", "الوكالة الدولية للطاقة الذرية (IAEA)", "محطات التحلية الهجينة (RO-MSF)", "الأمن المائي في الخليج."]
 date: "2026-12-17T00:48:36+03:00"
-updated: "2026-12-17T01:02:38+03:00"
+updated: "2026-12-17T01:15:26+03:00"
 cover: ""
 description: "المساهمات في مجال تحلية المياه بالطاقة النووية\nContributions to Nuclear Desalination"
 featured: false
@@ -128,15 +128,15 @@ IAEA, Vienna, Austria · [IAEA report](https://www.iaea.org/sites/default/files/
 
 **13–16 Dec 2004 Integrated nuclear desalination systems**
 
-IAEA Technical Meeting, Chennai, India· [IAEA report](https://www.iaea.org/sites/default/files/gc/gc49-12_en.pdf#page=8)
+IAEA Technical Meeting, Chennai, India · [IAEA report](https://www.iaea.org/sites/default/files/gc/gc49-12_en.pdf#page=8)
 
 **1–2 Mar 2011 Technology and economic assessment of nuclear desalination**
 
-IAEA Technical Meeting, Vienna, Austria· [IAEA report](https://www.iaea.org/sites/default/files/gc/gc55-17_en.pdf#page=28)
+IAEA Technical Meeting, Vienna, Austria · [IAEA report](https://www.iaea.org/sites/default/files/gc/gc55-17_en.pdf#page=28)
 
 **6–8 Sep 2022 Eighth Meeting of the Technical Working Group on Nuclear Desalination (TWG-ND)**
 
-IAEA, Vienna, Austria · Online participation· [IAEA report](https://www.iaea.org/sites/default/files/gc/gc67-11.pdf#page=35)
+IAEA, Vienna, Austria · Online participation · [IAEA report](https://www.iaea.org/sites/default/files/gc/gc67-11.pdf#page=35)
 
 **25–28 Apr 2023 Advancements in desalination technologies and uses for optimal coupling with nuclear plants, including small modular reactors (SMRs)**
 
