@@ -5,9 +5,9 @@ type: "article"
 category: "abhath"
 tags: ["الإنتاج العلمي", "المنشورات العلمية", "الأعمال البحثية", "المساهمات العلمية", "الأبحاث المحكمة"]
 date: "2026-12-16T00:47:41+03:00"
-updated: "2026-12-16T13:35:22+03:00"
+updated: "2026-12-16T13:38:32+03:00"
 cover: ""
-description: "قائمة للإنتاج العلمي (1981–2026م)، A\nList of Scientific Publications (1981–2026)"
+description: "قائمة للإنتاج العلمي (1981–2026م)، \nList of Scientific Publications (1981–2026)"
 featured: false
 status: "published"
 ---
