@@ -5,14 +5,12 @@ type: "article"
 category: "abhath"
 tags: ["التحلية النووية", "الوكالة الدولية للطاقة الذرية (IAEA)", "محطات التحلية الهجينة (RO-MSF)", "الأمن المائي في الخليج."]
 date: "2026-12-17T00:48:36+03:00"
-updated: ""
+updated: "2026-12-17T01:02:38+03:00"
 cover: ""
 description: "المساهمات في مجال تحلية المياه بالطاقة النووية\nContributions to Nuclear Desalination"
 featured: false
 status: "published"
 ---
-
-**Contributions to Nuclear Desalination**
 
 **Ibrahim S. Al-Mutaz | 1995–2023**
 
@@ -22,7 +20,7 @@ Department of Chemical Engineering, College of Engineering, King Saud University
 
 P.O. Box 800, Riyadh 11421, Saudi Arabia
 
-## Peer-reviewed journal articles
+**Peer-reviewed journal articles**
 
 Al-Mutaz, I. S. (2001). Potential of nuclear desalination in the Arabian Gulf countries. *Desalination, 135*(1–3), 187–194.
 
@@ -42,7 +40,7 @@ Al-Mutaz, I. S. (2003b). Hybrid RO MSF: A practical option for nuclear desalinat
 
 Presented at WONUC International Conference on Nuclear Desalination: Challenges and Options, Marrakesh, Morocco, October 16–18, 2002.
 
-## Editorial contributions
+**Editorial contributions**
 
 **Editorial assistance on an IAEA technical document**
 
@@ -56,9 +54,9 @@ International Atomic Energy Agency. (1996). *Options identification programme fo
 
 [Journal and editorial board](https://www.inderscience.com/jhome.php?jcode=ijnd#edboard-content) · [King Saud University profile](https://faculty.ksu.edu.sa/en/node/113325)
 
-Conference and Meeting Presentations
+**Conference and Meeting Presentations**
 
-The 2004 presentation in Chennai revisited the study published in Desalination in 2003. The conference presentations associated with the three journal articles are listed on page 1.
+The 2004 presentation in Chennai revisited the study published in Desalination in 2003. The conference presentations associated with the three journal articles are listed above.
 
 Al-Suliman, K., Al-Mutaz, I. S., & Alabdulaaly, A. I. (1995, November 18–24). *Prospects of nuclear desalination* [Paper presentation]. IDA World Congress on Desalination and Water Sciences, Abu Dhabi, United Arab Emirates.
 
@@ -88,7 +86,7 @@ Al-Mutaz, I. S. (2023a, April 25–28). *Current situation and future prospects 
 
 Al-Mutaz, I. S. (2023b, April 25–28). *Energy requirements for wastewater treatment plants* [Consultancy presentation]. IAEA Consultancy Meeting on Advancements in Desalination Technologies and Uses for Optimal Coupling with Nuclear Plants, Including SMRs, Vienna, Austria.
 
-International Meetings and Advisory Service
+**International Meetings and Advisory Service**
 
 Ibrahim S. Al-Mutaz represented the Kingdom of Saudi Arabia in nuclear desalination activities of the International Atomic Energy Agency (IAEA). The chronology also includes meetings of the Arab Atomic Energy Agency (AAEA).
 
