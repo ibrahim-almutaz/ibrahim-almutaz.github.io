@@ -6,7 +6,7 @@ category: "maqalat"
 topic: "education-academia"
 tags: ["التعلم الرقمي", "التحصيل الأكاديمي", "القدرات المعرفية والدماغ", "الإفراط في الشاشات", "السياسات التعليمية"]
 date: "2026-12-18T23:19:00+03:00"
-updated: ""
+updated: "2026-12-18T23:21:01+03:00"
 cover: ""
 description: "قراءة تربوية وعصبية تفكك أثر التوسع غير المنضبط في التعلم الرقمي، وتبيّن كيف ارتبط الإفراط في استخدام الأجهزة الإلكترونية بتراجع التركيز والقدرات المعرفية العميقة وتفاقم التشتت، مؤكدةً الحاجة إلى سياسات تعليمية متوازنة تحمي التطور الدماغي للأجيال."
 featured: false
@@ -17,4 +17,4 @@ status: "published"
 
 اقرأ المقال في قسم الوعي الرقمي: الرابط
 
-https://ibrahim-almutaz.github.io/articles/al-talm-al-rqmy-astthmar-fy-al-aqwl-am-hdr-llajyal/
+<https://ibrahim-almutaz.github.io/articles/al-talm-al-rqmy-astthmar-fy-al-aqwl-am-hdr-llajyal/>
