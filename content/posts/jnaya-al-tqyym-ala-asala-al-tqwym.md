@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/jnaya-al-tqyym-ala-asala-al-tqwym.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["التقويم والتقييم", "الفروق اللغوية", "النسب الصرفي", "السعة الدلالية", "المعاجم العربية."]
 date: "2026-12-09T23:30:41+03:00"
-updated: ""
+updated: "2026-12-19T14:31:00+03:00"
 cover: ""
 description: "بيان الجدل اللغوي والاصطلاحي بين لفظتي \"التقويم\" و\"التقييم\" من خلال تتبع أصلهما الصرفي والمعجمي لاختبار سعة العربية الدلالية في الجمع بين التقدير والإصلاح دون إخلال باتساقها اللغوي."
 featured: false
