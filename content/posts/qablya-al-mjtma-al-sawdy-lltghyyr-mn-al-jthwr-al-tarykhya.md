@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/qablya-al-mjtma-al-sawdy-lltghyyr-mn-al-jthwr-al-tarykhya.pdf"
 book: false
 category: "maqalat"
-topic: "al-sha-walslama"
+topic: "mtfrqat"
 tags: ["المجتمع السعودي", "قابلية التغيير", "المرونة الثقافية", "التحول التنموي", "الهوية والابتكار."]
 date: "2026-12-12T11:02:36+03:00"
-updated: "2026-12-19T14:29:49+03:00"
+updated: "2026-12-19T16:16:44+03:00"
 cover: ""
 description: "قراءة علمية متعددة التخصصات تحلل محددات قابلية المجتمع السعودي للتغيير ومرونته الثقافية والتنموية، وتدعو لبناء إطار مؤسسي ومعرفي للانتقال من التكيف السريع إلى إنتاج الابتكار وصناعة المستقبل."
 featured: false
