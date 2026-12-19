@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/al-nfthalyn-dakhl-khzan-al-bnzyn-kyf-thwlt-fkra-rfa-al.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "mtfrqat"
 tags: ["النفثالين (الأسفنيك)", "خزان البنزين", "رقم الأوكتان", "محركات السيارات الحديثة", "كيمياء الوقود"]
 date: "2026-12-16T00:08:11+03:00"
-updated: ""
+updated: "2026-12-19T16:22:17+03:00"
 cover: ""
 description: "تحليل علمي يفنّد المعتقد الشعبي المتجدد حول إضافة النفثالين إلى خزان البنزين لرفع رقم الأوكتان، ويوضح مخاطر هذه الممارسة على أنظمة الوقود والمحركات الحديثة في ضوء كيمياء الوقود."
 featured: false
