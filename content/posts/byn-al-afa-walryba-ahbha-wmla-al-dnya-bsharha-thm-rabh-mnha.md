@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/byn-al-afa-walryba-ahbha-wmla-al-dnya-bsharha-thm-rabh-mnha.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["الغزل العذري", "الأدب العربي", "الحب الروحي", "الحرمان والإبداع", "التراث العربي"]
 date: "2026-12-09T23:26:23+03:00"
-updated: ""
+updated: "2026-12-19T14:31:26+03:00"
 cover: ""
 description: "بيان جوهر الغزل العذري في الأدب العربي بوصفه تجربة روحية تتجاوز حدود الجسد، وتحوّل الحرمان والبعد إلى طاقة إبداعية ووفاء خالد."
 featured: false
