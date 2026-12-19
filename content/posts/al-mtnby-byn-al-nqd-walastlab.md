@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/al-mtnby-byn-al-nqd-walastlab.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["المتنبي", "النقد الأدبي", "الاستلاب الفكري", "الذائقة الأدبية", "المنهج النقدي."]
 date: "2026-12-09T20:55:09+03:00"
-updated: ""
+updated: "2026-12-19T16:23:00+03:00"
 cover: ""
 description: "مناقشة المنهج النقدي الذي يختزل تجربة المتنبي الشعرية في بعض أبياته المثيرة للجدل لوصف الإعجاب به بالاستلاب الفكري، واختبار حدود النقد الأدبي في تقييم الوعي الجمعي."
 featured: false
