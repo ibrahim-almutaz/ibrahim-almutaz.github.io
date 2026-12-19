@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/nar-al-shwq-wrmad-al-qtyaa-hkaya-al-ashq-al-thy-antqth-al.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["ابن زيدون", "ولّادة بنت المستكفي", "الأدب الأندلسي", "قرطبة", "الحب والكبرياء."]
 date: "2026-12-09T23:34:52+03:00"
-updated: ""
+updated: "2026-12-19T14:30:25+03:00"
 cover: ""
 description: "بيان قصة حب ابن زيدون وولّادة بنت المستكفي في قرطبة الأندلسية بوصفها تجربة إنسانية وأدبية وثّقت تحولات العاطفة والصراع السياسي وتناقضات الحب والكبرياء."
 featured: false
