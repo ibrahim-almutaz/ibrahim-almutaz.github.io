@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/al-atfaqyat-al-ebrahymya-weaada-tshkyl-al-shrq-al-awst.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["الاتفاقيات الإبراهيمية", "النظام الإقليمي للشرق الأوسط", "العلاقات العربية الإسرائيلية", "التوازنات الإقليمية", "الرمزية الدينية والسياسة."]
 date: "2026-12-09T23:21:32+03:00"
-updated: ""
+updated: "2026-12-19T14:32:02+03:00"
 cover: ""
 description: "بيان التحول البنيوي الذي أحدثته الاتفاقيات الإبراهيمية في النظام الإقليمي للشرق الأوسط عبر توظيف السلام والرمزية الدينية لإعادة هندسة التوازنات السياسية والتحالفات في المنطقة."
 featured: false
