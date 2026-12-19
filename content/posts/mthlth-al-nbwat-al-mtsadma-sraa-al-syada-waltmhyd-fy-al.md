@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/mthlth-al-nbwat-al-mtsadma-sraa-al-syada-waltmhyd-fy-al.pdf"
 book: false
 category: "maqalat"
-topic: "al-sha-walslama"
+topic: "mtfrqat"
 tags: ["اللاهوت السياسي", "الجيوبوليتيك النقدي", "جغرافيا الوحي", "السرديات الأخروية", "صراعات الشرق الأوسط."]
 date: "2026-12-14T00:25:20+03:00"
-updated: "2026-12-19T14:29:16+03:00"
+updated: "2026-12-19T16:16:17+03:00"
 cover: ""
 description: "قراءة تدمج اللاهوت السياسي بالجيوبوليتيك النقدي لتحليل توظيف السرديات الأخروية الكبرى كأدوات سيادية في صناعة القرار وتطويع الجغرافيا وتسويغ الصراعات في الشرق الأوسط."
 featured: false
