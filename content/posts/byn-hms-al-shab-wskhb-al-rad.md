@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/byn-hms-al-shab-wskhb-al-rad.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["المطر", "المطر الطبقي", "المطر الحملي الرعدي", "التوازن الجوي", "خصوبة التربة"]
 date: "2026-12-09T11:31:06+03:00"
-updated: ""
+updated: "2026-12-19T16:20:23+03:00"
 cover: ""
 description: "بيان الدور الحيوي للمطر في تحقيق التوازن البيئي، والفرق بين نوعيه الرئيسين: المطر الطبقي الهادئ، والمطر الحملي الرعدي."
 featured: false
