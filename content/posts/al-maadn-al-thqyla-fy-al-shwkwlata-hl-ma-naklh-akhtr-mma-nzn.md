@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/al-maadn-al-thqyla-fy-al-shwkwlata-hl-ma-naklh-akhtr-mma-nzn.pdf"
 book: false
 category: "maqalat"
-topic: "environment-water"
+topic: "misc"
 tags: ["المعادن الثقيلة في الشوكولاتة", "الرصاص والكادميوم", "سلامة الغذاء", "التحليل الكيميائي", "تقييم المخاطر الصحية."]
 date: "2026-12-15T23:51:17+03:00"
-updated: ""
+updated: "2026-12-19T20:31:37+03:00"
 cover: ""
 description: "قراءة علمية تفكك الجدل حول وجود المعادن الثقيلة في الشوكولاتة، وتوضح أن التقييم الصحي الدقيق لا يعتمد على مجرد رصد تراكيز ضئيلة عبر التقنيات الحديثة، بل على مقدار التركيز، ومعدل الاستهلاك، ومقارنته بالمعايير الصحية المعتمدة."
 featured: false
