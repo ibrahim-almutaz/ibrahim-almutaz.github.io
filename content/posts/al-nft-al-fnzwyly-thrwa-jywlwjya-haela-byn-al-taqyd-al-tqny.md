@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/al-nft-al-fnzwyly-thrwa-jywlwjya-haela-byn-al-taqyd-al-tqny.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["النفط الفنزويلي", "حزام أورينوكو", "النفط الثقيل", "التحول الطاقي والحياد الكربوني", "الصناعات البتروكيماوية."]
 date: "2026-12-16T00:12:09+03:00"
-updated: ""
+updated: "2026-12-19T13:59:29+03:00"
 cover: ""
 description: "قراءة تحليلية في مفارقة النفط الفنزويلي، ولا سيما في حزام أورينوكو، حيث تتحول أضخم احتياطيات العالم من ميزة جيولوجية إلى عبء تقني وجيوسياسي وبيئي، وتستعرض شروط إعادة توظيفها صناعياً في ظل تسارع التحول الطاقي العالمي."
 featured: false
