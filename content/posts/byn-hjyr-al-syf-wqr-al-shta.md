@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/byn-hjyr-al-syf-wqr-al-shta.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["الأدب العربي", "الصيف والشتاء في الشعر", "مناظرات الفصول", "الإنسان والبيئة", "القيم والأخلاق في الشعر"]
 date: "2026-12-09T11:25:49+03:00"
-updated: ""
+updated: "2026-12-19T16:24:37+03:00"
 cover: ""
 description: "استعراض تجسيد الأدب العربي لفصلي الصيف والشتاء كمسرح للمناظرة الشعرية وامتحان حي للقيم والأخلاق وتفاعل الإنسان مع بيئته."
 featured: false
