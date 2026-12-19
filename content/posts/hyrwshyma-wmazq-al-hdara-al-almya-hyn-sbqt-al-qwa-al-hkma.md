@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/hyrwshyma-wmazq-al-hdara-al-almya-hyn-sbqt-al-qwa-al-hkma.pdf"
 book: false
 category: "maqalat"
-topic: "al-sha-walslama"
+topic: "mtfrqat"
 tags: ["هيروشيما", "القنبلة الذرية", "العصر النووي", "أخلاقيات العلم", "الحضارة العلمية."]
 date: "2026-12-16T00:31:22+03:00"
-updated: "2026-12-19T13:58:26+03:00"
+updated: "2026-12-19T16:14:06+03:00"
 cover: ""
 description: "قراءة فكرية وإنسانية في ذكرى تفجير هيروشيما بالقنبلة الذرية عام 1945م، تتناول مأزق الحضارة العلمية حين تسبق القوةُ الحكمةَ وتجعل التقدم العلمي بدون ضمانة أخلاقية تهديداً وجودياً للبشرية."
 featured: false
