@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/zyf-al-nzam-al-dwly-al-qaem-ala-al-qwaad-hyn-yatrf-al-khtab.pdf"
 book: false
 category: "maqalat"
-topic: "misc"
+topic: "al-sha-walslama"
 tags: ["مارك كارني", "منتدى دافوس", "النظام الدولي القائم على القواعد", "انتقائية القواعد", "شرعية القوى العظمى."]
 date: "2026-12-09T22:57:26+03:00"
-updated: ""
+updated: "2026-12-19T14:32:23+03:00"
 cover: ""
 description: "بيان دلالات خطاب مارك كارني في دافوس 2026 بوصفه اعترافاً بانتقائية تطبيق القواعد في النظام الدولي المعاصر وتصدع شرعية القوى العظمى."
 featured: false
