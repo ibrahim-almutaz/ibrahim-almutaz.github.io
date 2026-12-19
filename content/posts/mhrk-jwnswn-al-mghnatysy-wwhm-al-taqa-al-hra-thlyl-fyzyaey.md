@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/mhrk-jwnswn-al-mghnatysy-wwhm-al-taqa-al-hra-thlyl-fyzyaey.pdf"
 book: false
 category: "maqalat"
-topic: "al-sha-walslama"
+topic: "mtfrqat"
 tags: ["محرك جونسون المغناطيسي", "وهم الطاقة الحرة", "المغناطيسات الدائمة", "الحركة الدائمة", "الشغل الميكانيكي الصافي."]
 date: "2026-12-15T23:14:37+03:00"
-updated: "2026-12-19T14:28:45+03:00"
+updated: "2026-12-19T16:15:54+03:00"
 cover: ""
 description: "تحليل فيزيائي وهندسي يفنّد وهم \"الطاقة الحرة\" المرتبط بمحرك جونسون المغناطيسي، ويميز بين قدرة المغناطيسات الدائمة على إحداث حركة لحظية وبين استحالة إنتاج شغل ميكانيكي مستمر دون مصدر طاقة خارجي."
 featured: false
