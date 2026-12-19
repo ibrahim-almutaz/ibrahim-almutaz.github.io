@@ -3,10 +3,10 @@ title: "حقيقة قدرة نموذج GPT-6.3 Astra على تخمين كلمة 
 slug: "hqyqa-qdra-nmwthj-gpt-6-3-astra-ala-tkhmyn-klma-mrwr-al"
 type: "article"
 category: "maqalat"
-topic: "al-sha-walslama"
+topic: "mtfrqat"
 tags: ["GPT-6.3 Astra", "الذكاء الاصطناعي", "أمن المعلومات", "تخمين رمز المرور", "الرؤية الحاسوبية", "خصوصية الهواتف الذكية", "OpenAI."]
 date: "2026-12-16T21:57:13+03:00"
-updated: "2026-12-19T11:34:19+03:00"
+updated: "2026-12-19T16:13:19+03:00"
 cover: ""
 description: "تعد قدرة نموذج GPT-6.3 Astra على تخمين رمز مرور الهاتف من حركة الأصابع صحيحة تقنياً من حيث المبدأ، لكنها ضُخّمت إعلامياً بشكل يفوق واقعها الفعلي..."
 featured: false
