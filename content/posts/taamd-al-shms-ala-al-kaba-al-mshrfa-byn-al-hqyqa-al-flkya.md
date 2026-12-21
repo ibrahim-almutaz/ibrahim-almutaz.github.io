@@ -5,10 +5,10 @@ type: "pdf"
 file: "/files/pdf/taamd-al-shms-ala-al-kaba-al-mshrfa-byn-al-hqyqa-al-flkya.pdf"
 book: false
 category: "maqalat"
-topic: "islamic-reflections"
+topic: "mtfrqat"
 tags: ["تعامد الشمس على الكعبة", "تحديد اتجاه القبلة", "علم الفلك الكروي", "النقطة تحت الشمسية", "السنة الشمسية والقمرية."]
 date: "2026-12-09T13:29:18+03:00"
-updated: ""
+updated: "2026-12-21T13:09:55+03:00"
 cover: ""
 description: "بيان التفسير الفلكي الدقيق لظاهرة تعامد الشمس على الكعبة المشرفة بوصفها دورية طبيعية تُحدد القبلة، وتوضيح الفارق بين ثباتها الشمسي وتوافقها العرضي مع التقويم الهجري."
 featured: false
