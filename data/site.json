@@ -1,5 +1,5 @@
 {
-  "title": "مدونة فكرية وأكاديمية",
+  "title": "مدونة معرفية وأكاديمية",
   "author": "أ. د. إبراهيم بن صالح المعتاز",
   "authorShort": "أ. د. إبراهيم المعتاز",
   "tagline": "مقالات تحليلية في الشؤون العلمية والتعليمية والتنموية",
@@ -14,7 +14,7 @@
     "email": "ialmutaz@gmail.com",
     "whatsapp": "",
     "x": "",
-    "linkedin": ""
+    "linkedin": "https://www.linkedin.com/in/ibrahim-almutaz/"
   },
   "theme": {
     "preset": "academic",
