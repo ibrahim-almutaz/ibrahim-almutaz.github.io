@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% set title = "السيرة الذاتية" %}{% set description = site.bio %}
+{% set title = "تعريف بالكاتب" %}{% set description = site.bio %}
 {% block main %}
-<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap"><h1>السيرة الذاتية</h1></div></header>
+<header class="page-head"><div class="pat" aria-hidden="true"></div><div class="wrap"><h1>تعريف بالكاتب</h1></div></header>
 <section class="sec"><div class="wrap narrow">
   <div class="bio-card">
     {% if site.photo %}<img class="bio-ph" src="{{ base }}{{ site.photo }}" alt="{{ site.author }}">{% else %}<span class="bio-mono" aria-hidden="true">{% include "_mark.html" %}</span>{% endif %}

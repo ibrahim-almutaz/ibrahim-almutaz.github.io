@@ -221,7 +221,7 @@ def build(serve=False):
     tail = []
     if books: tail.append({"key": "books", "label": "المؤلفات", "href": f"{base}/books/"})
     if show_archive: tail.append({"key": "archive", "label": "الأرشيف", "href": f"{base}/archive/"})
-    tail.append({"key": "about", "label": "السيرة الذاتية", "href": f"{base}/about/"})
+    tail.append({"key": "about", "label": "تعريف بالكاتب", "href": f"{base}/about/"})
     if any((site.get("contact") or {}).values()):
         tail.append({"key": "contact", "label": "للتواصل", "href": f"{base}/contact/"})
     nav = [{"key": "home", "label": "الرئيسية", "href": f"{base}/"}]
@@ -366,7 +366,7 @@ def build(serve=False):
     page("feed.xml", "feed.xml", items=published[:30])
     llms = [f"# {site['title']}", "", f"> {site['bio']}", "", f"الكاتب: {site['author']}", "", "## المنشورات", ""]
     llms += [f"- [{p['title']}]({p['abs']}): {crop(p['description'], 200)}" for p in published]
-    llms += ["", "## صفحات", "", f"- [السيرة الذاتية]({url}/about/)", f"- [خلاصة RSS]({url}/feed.xml)"]
+    llms += ["", "## صفحات", "", f"- [تعريف بالكاتب]({url}/about/)", f"- [خلاصة RSS]({url}/feed.xml)"]
     (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # posts.json (يتولّد وقت البناء فقط — لا يُعدّل يدوياً)
     pj = [{k: p.get(k) for k in ("slug", "title", "type", "category", "tags", "description", "featured", "book", "cover", "file")}
