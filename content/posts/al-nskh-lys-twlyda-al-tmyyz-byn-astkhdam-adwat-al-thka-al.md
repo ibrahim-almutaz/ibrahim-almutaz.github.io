@@ -2,10 +2,11 @@
 title: "النسخ ليس توليدا: التمييز بين استخدام أدوات الذكاء الاصطناعي غير التوليدية"
 slug: "al-nskh-lys-twlyda-al-tmyyz-byn-astkhdam-adwat-al-thka-al"
 type: "article"
-category: "mukhtarat"
+category: "maqalat"
+topic: "digital-awareness"
 tags: ["الذكاء الاصطناعي غير التوليدي", "النزاهة الأكاديمية", "النسخ الأمين والتوليد", "كواشف الذكاء الاصطناعي", "تقويم طلبة التعليم العالي."]
 date: "2026-12-17T00:18:50+03:00"
-updated: ""
+updated: "2026-12-30T10:34:38+03:00"
 cover: ""
 description: "يستعرض المقال بحثًا لكريغ رايت (Craig Wright) من جامعة إكستر، نُشر عام ٢٠٢٦ في المجلة الدولية للنزاهة التعليمية، يناقش التمييز بين النسخ الأمين للمحتوى وتوليده."
 featured: false
@@ -18,7 +19,7 @@ status: "published"
 
 ملخص بحث كريغ رايت (Craig Wright) من جامعة إكستر
 
-Wright, C. (2026). Transcription is not generation: Distinguishing non-generative AI tool use from academic misconduct in higher education assessment. International Journal for Educational Integrity, 22, Article 24. https://doi.org/10.1007/s40979-026-00234-w
+Wright, C. (2026). Transcription is not generation: Distinguishing non-generative AI tool use from academic misconduct in higher education assessment. International Journal for Educational Integrity, 22, Article 24. <https://doi.org/10.1007/s40979-026-00234-w>
 
 **المستخلص**
 
